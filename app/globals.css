@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Force dark theme */
+  --background: #0d0e12;
+  --foreground: #ededed;
+  /* Brand palette */
+  --brand-100: #cfd5ea;
+  --brand-200: #aab3d6;
+  --brand-300: #8e95c4;
+  --brand: #7275b1; /* primary */
+  --brand-alt: #735e9f; /* purple */
+  --accent: #f5b819; /* yellow */
+  --mint: #c0d7a5; /* soft green */
+  --ink: #232246; /* deep navy */
+
+  /* Surfaces */
+  --surface: #0f1117;
+  --surface-2: #11131b;
+  --ink-contrast: #0b0b0b;
 }
 
 @theme inline {
@@ -10,17 +25,32 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-brand-200: var(--brand-200);
+  --color-surface: var(--surface);
 }
 
+/* Keep same values for all schemes to enforce dark look */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #0d0e12;
     --foreground: #ededed;
+    --surface: #0f1117;
+    --surface-2: #11131b;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui;
 }
+
+/* Utilities */
+.bg-radial {
+  background-image: radial-gradient(600px 300px at 20% 10%, var(--brand-200), transparent 60%);
+}
+
+.bg-mint-10 { background-color: color-mix(in oklab, var(--mint) 12%, transparent); }
+.bg-brand-10 { background-color: color-mix(in oklab, var(--brand) 10%, transparent); }
+.bg-purple-10 { background-color: color-mix(in oklab, var(--brand-alt) 10%, transparent); }
